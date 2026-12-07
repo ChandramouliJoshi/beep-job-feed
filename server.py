@@ -28,5 +28,7 @@ class JobHandler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
 
+import os
 if __name__ == "__main__":
-    HTTPServer(("127.0.0.1", 8000), JobHandler).serve_forever()
+    port = int(os.environ.get("PORT", "8000"))
+    HTTPServer(("0.0.0.0", port), JobHandler).serve_forever()
